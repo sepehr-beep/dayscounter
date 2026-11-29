@@ -176,10 +176,10 @@
   @keyframes bob { to { translate: 0 -9px; } }
   [data-theme="cosmos"] #kicker { letter-spacing: .18em; padding-left: .18em; font-size: .62rem; margin-top: 6px; }
 
-  /* ── coven: misty night forest, green spirit magic ── */
+  /* ── coven: deep forest, green and dark purple mist, burnt letter ── */
   .h-coven { display: none; }
-  [data-theme="coven"] { --bg: #0e0518; --ink: #f1e6ff; --accent: #7dffb2; --soft: #b690e0; --card: #150824; --serif: "IM Fell English", Georgia, serif; --sans: "IM Fell English SC", "IM Fell English", Georgia, serif; }
-  [data-theme="coven"] body { background-image: radial-gradient(60% 30% at 50% 64%, #0f5a3a77, transparent 75%), radial-gradient(100% 60% at 50% 10%, #57208c, transparent 78%), linear-gradient(#10061c, #1d0a33); background-size: auto; }
+  [data-theme="coven"] { --bg: #030807; --ink: #e4fff0; --accent: #7dffb2; --soft: #9d63d8; --card: #eadfc4; --serif: "IM Fell English", Georgia, serif; --sans: "IM Fell English SC", "IM Fell English", Georgia, serif; }
+  [data-theme="coven"] body { background-image: radial-gradient(75% 40% at 50% 64%, #0f5a3a88, transparent 75%), linear-gradient(#030807, #08160f); background-size: auto; }
   [data-theme="coven"] body::after { mix-blend-mode: screen; opacity: .08; }
   [data-theme="coven"] :is(.heart-main, .heart-shadow) { display: none; }
   [data-theme="coven"] .h-coven { display: inline; }
@@ -187,14 +187,37 @@
   [data-theme="coven"] #kicker { letter-spacing: .12em; padding-left: .12em; font-size: .85rem; }
   [data-theme="coven"] .number { font-family: var(--serif); font-weight: 400; letter-spacing: 0; filter: drop-shadow(0 0 8px #7dffb2) drop-shadow(0 0 26px #1fbf72); }
   [data-theme="coven"] .clock .odo { font: 400 1.8rem/1 var(--serif); }
-  [data-theme="coven"] .card { border: 1px solid #c39bff77; border-radius: 28px; background: radial-gradient(circle at 50% 0%, #3d1766, #0f0519 72%); box-shadow: 0 0 40px 8px #9b4dff77, inset 0 0 30px #35e88a33; }
-  [data-theme="coven"] .show .card { transform: none; }
-  .candle { position: absolute; bottom: 0; width: 15px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #a996bd, #f1e8f7 45%, #8a769f); }
-  .candle::before { content: ""; position: absolute; left: 3px; bottom: calc(100% + 3px); width: 9px; height: 17px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff6c4, #ffb13d 60%, #e0561f); box-shadow: 0 0 22px 8px #ff9a3d55; animation: flicker .9s ease-in-out infinite alternate; animation-delay: var(--d); }
-  @keyframes flicker { to { transform: scale(.82, 1.12) rotate(3deg); opacity: .85; } }
-  .flames path { fill: none; stroke-linejoin: round; }
-  .trees { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
-  .fog { position: absolute; width: 130%; height: 24%; left: -15%; border-radius: 50%; background: radial-gradient(closest-side, #b377ff33, transparent); animation: fog 11s ease-in-out infinite alternate; }
+  [data-theme="coven"] .aura { fill: #4dff9d; filter: blur(7px); transform-origin: 50px 45px; animation: aura 2.4s ease-in-out infinite; }
+  [data-theme="coven"] .aura.far { filter: blur(14px); animation-delay: -1.2s; }
+  @keyframes aura { 0%, 100% { transform: scale(1.02); opacity: .35; } 50% { transform: scale(1.3); opacity: .75; } }
+
+  /* burnt letter */
+  [data-theme="coven"] .reveal { filter: drop-shadow(0 0 3px #ff8a3d99) drop-shadow(0 0 22px #000c); }
+  [data-theme="coven"] .card { --ink: #2a1636; --soft: #6d4f2a; color: var(--ink); position: relative; isolation: isolate; border: 0; border-radius: 0; box-shadow: none; padding: 84px 32px 36px; background: #1c0b04; clip-path: polygon(0.6% 19.4%, 6.2% 18.5%, 6.9% 13.8%, 10.8% 11.6%, 15.4% 10.1%, 21.6% 10.8%, 25.0% 8.4%, 29.1% 7.0%, 34.0% 7.2%, 38.3% 6.2%, 42.8% 8.1%, 46.1% 3.5%, 50.0% 0.3%, 53.9% 2.3%, 57.9% 3.7%, 61.7% 6.4%, 65.2% 9.5%, 70.9% 6.9%, 74.8% 8.9%, 79.6% 9.1%, 84.0% 10.8%, 88.1% 12.8%, 93.6% 13.4%, 96.1% 16.7%, 98.7% 19.9%, 98.1% 24.1%, 99.2% 27.5%, 99.7% 31.3%, 99.9% 35.2%, 98.4% 39.7%, 98.1% 43.6%, 98.5% 47.5%, 98.7% 51.4%, 98.2% 55.3%, 99.0% 59.3%, 99.9% 63.5%, 98.6% 67.2%, 98.3% 71.0%, 99.2% 75.3%, 100.0% 79.7%, 99.7% 83.6%, 99.9% 87.8%, 99.8% 91.7%, 99.4% 95.4%, 99.9% 99.9%, 95.2% 99.1%, 90.8% 98.6%, 87.6% 99.5%, 83.5% 99.4%, 78.9% 98.2%, 75.8% 99.7%, 71.8% 99.5%, 67.5% 98.8%, 64.0% 100.0%, 59.8% 99.2%, 55.7% 97.9%, 52.0% 98.9%, 48.2% 95.9%, 44.2% 98.0%, 40.4% 98.1%, 36.2% 99.2%, 32.1% 99.8%, 29.2% 97.5%, 24.2% 99.6%, 21.8% 97.1%, 16.0% 100.0%, 12.1% 99.8%, 8.0% 100.0%, 4.9% 99.0%, 0.4% 99.6%, 0.6% 95.4%, 1.5% 90.7%, 0.8% 87.3%, 0.2% 83.7%, 0.7% 79.4%, 1.6% 74.9%, 0.0% 71.6%, 1.1% 67.3%, 3.7% 62.7%, 1.1% 59.3%, 1.9% 55.3%, 0.6% 51.4%, 0.4% 47.4%, 1.2% 43.5%, 0.7% 39.4%, 1.7% 35.8%, 1.7% 31.9%, 1.6% 27.9%, 0.4% 23.3%); }
+  [data-theme="coven"] .card::before { content: ""; position: absolute; inset: 5px; z-index: -1; clip-path: polygon(2.9% 20.9%, 3.0% 16.0%, 6.4% 13.4%, 12.1% 13.0%, 16.6% 11.6%, 21.2% 10.2%, 24.7% 8.0%, 29.2% 7.1%, 34.0% 7.2%, 38.5% 6.8%, 42.2% 4.8%, 46.0% 1.9%, 50.0% 2.0%, 53.9% 3.3%, 57.9% 3.7%, 61.8% 5.7%, 65.8% 7.9%, 70.6% 7.6%, 74.7% 9.0%, 79.8% 8.7%, 83.4% 11.5%, 89.1% 11.7%, 92.4% 14.4%, 96.4% 16.5%, 97.6% 20.6%, 98.2% 24.1%, 99.0% 27.6%, 99.1% 31.5%, 98.3% 35.8%, 99.5% 39.4%, 99.5% 43.4%, 99.4% 47.4%, 99.7% 51.4%, 99.2% 55.4%, 98.7% 59.3%, 99.1% 63.3%, 98.9% 67.3%, 96.5% 70.3%, 99.1% 75.3%, 100.0% 79.7%, 99.7% 83.6%, 98.7% 86.9%, 99.4% 91.5%, 99.1% 95.1%, 99.8% 99.8%, 95.6% 99.6%, 90.9% 98.7%, 87.2% 99.0%, 82.8% 98.4%, 79.3% 98.9%, 75.5% 99.0%, 71.6% 99.1%, 67.6% 99.0%, 63.6% 98.5%, 59.6% 98.0%, 55.8% 98.8%, 51.9% 98.2%, 48.0% 99.7%, 44.0% 99.8%, 40.0% 99.8%, 36.5% 98.3%, 32.1% 99.7%, 28.6% 98.7%, 24.9% 98.3%, 20.3% 99.6%, 16.5% 99.3%, 13.4% 98.3%, 8.2% 99.7%, 4.8% 99.2%, 0.3% 99.7%, 3.2% 93.2%, 1.0% 91.1%, 0.0% 87.8%, 1.2% 83.1%, 0.1% 79.7%, 1.6% 75.0%, 0.2% 71.6%, 0.1% 67.6%, 0.6% 63.4%, 0.9% 59.4%, 1.8% 55.3%, 0.3% 51.4%, 1.2% 47.5%, 2.8% 43.8%, 1.5% 39.6%, 0.2% 35.3%, 1.3% 31.7%, 0.2% 27.2%, 0.1% 23.1%);
+    background:
+      radial-gradient(18% 12% at 0% 100%, #2b1204 30%, #7a3f12aa 60%, transparent),
+      radial-gradient(14% 10% at 100% 78%, #2b1204 20%, #7a3f1299 60%, transparent),
+      radial-gradient(12% 9% at 4% 32%, #4a2208cc, transparent),
+      radial-gradient(10% 7% at 74% 99%, #3a1a06, transparent),
+      radial-gradient(75% 68% at 50% 52%, #f4ebd3 40%, #d9c295 70%, #9a6a30 92%, #4a2509); }
+  [data-theme="coven"] .show .card { transform: rotate(-1deg); }
+
+  /* the forest road */
+  [data-theme="coven"] .heart-zone { justify-content: flex-end; padding-bottom: 2vh; }
+  [data-theme="coven"] #heart { width: min(32vw, 132px, 17vh); }
+  .road { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.3s ease-in-out infinite; }
+  @keyframes flicker {
+    0%, 100% { transform: rotate(-4deg) scale(1, 1); }
+    20% { transform: rotate(9deg) skewX(-8deg) scale(.88, 1.18); }
+    45% { transform: rotate(-10deg) skewX(9deg) scale(1.08, .86); }
+    70% { transform: rotate(5deg) skewX(-4deg) scale(.82, 1.25); }
+    85% { transform: rotate(-3deg) scale(1.05, .95); }
+  }
+  .glow { animation: glow 2.6s ease-in-out infinite alternate; }
+  @keyframes glow { from { opacity: .35; } to { opacity: 1; } }
+  .fog { position: absolute; width: 130%; height: 24%; left: -15%; border-radius: 50%; background: radial-gradient(closest-side, #8fe8bb26, transparent); animation: fog 11s ease-in-out infinite alternate; }
   @keyframes fog { from { translate: -9% 0; } to { translate: 9% 0; } }
   .mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #b8ffd6; box-shadow: 0 0 10px 3px #35e88a; animation: drift linear infinite; }
   @keyframes drift { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: .9; } 50% { transform: translate(14px, -22vh); } to { transform: translate(-6px, -48vh); opacity: 0; } }
@@ -238,7 +261,8 @@
           <g class="h-capy"><ellipse cx="17" cy="10" rx="8" ry="9" fill="#8a5a35"/><ellipse cx="83" cy="10" rx="8" ry="9" fill="#8a5a35"/><path d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z" fill="#c08a57" stroke="#5a3a22" stroke-width="2.5"/><path d="M24 35q6 5 12 0M64 35q6 5 12 0" fill="none" stroke="#3b2414" stroke-width="3" stroke-linecap="round"/><rect x="33" y="43" width="34" height="24" rx="12" fill="#8a5a35"/><ellipse cx="43" cy="50" rx="2.5" ry="3.5" fill="#3b2414"/><ellipse cx="57" cy="50" rx="2.5" ry="3.5" fill="#3b2414"/><path d="M50 55v4M44 60q6 4 12 0" fill="none" stroke="#3b2414" stroke-width="2" stroke-linecap="round"/><ellipse cx="23" cy="46" rx="6" ry="3.5" fill="#e8846b" opacity=".6"/><ellipse cx="77" cy="46" rx="6" ry="3.5" fill="#e8846b" opacity=".6"/><circle cx="50" cy="9" r="11" fill="#f5b53f"/><path d="M50 0q9-7 13 0q-7 5-13 0z" fill="#5f8f45"/></g>
           <g class="h-coven">
             <defs><radialGradient id="spirit" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#eafff3" stop-opacity=".92"/><stop offset=".45" stop-color="#6dffac" stop-opacity=".7"/><stop offset="1" stop-color="#0f9d5c" stop-opacity=".5"/></radialGradient></defs>
-            <g class="flames" id="flames"></g>
+            <path class="aura far" d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z"/>
+            <path class="aura" d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z"/>
             <path fill="url(#spirit)" d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z"/>
           </g>
         </svg>
@@ -378,6 +402,80 @@ const HEART = "M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 7
 const STAR = "M50 0Q54 41 100 45Q54 49 50 90Q46 49 0 45Q46 41 50 0Z";
 const PIXELS = '<path fill="COLOR" d="M10 0h9v9h-9zM20 0h9v9h-9zM70 0h9v9h-9zM80 0h9v9h-9zM0 10h9v9h-9zM10 10h9v9h-9zM20 10h9v9h-9zM30 10h9v9h-9zM60 10h9v9h-9zM70 10h9v9h-9zM80 10h9v9h-9zM90 10h9v9h-9zM0 20h9v9h-9zM10 20h9v9h-9zM20 20h9v9h-9zM30 20h9v9h-9zM40 20h9v9h-9zM50 20h9v9h-9zM60 20h9v9h-9zM70 20h9v9h-9zM80 20h9v9h-9zM90 20h9v9h-9zM0 30h9v9h-9zM10 30h9v9h-9zM20 30h9v9h-9zM30 30h9v9h-9zM40 30h9v9h-9zM50 30h9v9h-9zM60 30h9v9h-9zM70 30h9v9h-9zM80 30h9v9h-9zM90 30h9v9h-9zM0 40h9v9h-9zM10 40h9v9h-9zM20 40h9v9h-9zM30 40h9v9h-9zM40 40h9v9h-9zM50 40h9v9h-9zM60 40h9v9h-9zM70 40h9v9h-9zM80 40h9v9h-9zM90 40h9v9h-9zM10 50h9v9h-9zM20 50h9v9h-9zM30 50h9v9h-9zM40 50h9v9h-9zM50 50h9v9h-9zM60 50h9v9h-9zM70 50h9v9h-9zM80 50h9v9h-9zM20 60h9v9h-9zM30 60h9v9h-9zM40 60h9v9h-9zM50 60h9v9h-9zM60 60h9v9h-9zM70 60h9v9h-9zM30 70h9v9h-9zM40 70h9v9h-9zM50 70h9v9h-9zM60 70h9v9h-9zM40 80h9v9h-9zM50 80h9v9h-9z"/>';
 
+// coven: crooked bare trees and a winding road lined with candles, fading into the dark
+function witchRoad() {
+  const W = innerWidth, H = innerHeight;
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; // same trees every time
+  const f = n => n.toFixed(1);
+
+  // u: 0 = at your feet, 1 = far away
+  const horizon = H * .5;
+  const y = u => H + 10 - (H + 10 - horizon) * (1 - Math.pow(1 - u, 1.8));
+  const x = u => W / 2 + Math.sin(u * Math.PI * 3.1) * W * .24 * (1 - u * .55) * Math.min(1, u * 3);
+  const half = u => W * .36 * Math.pow(1 - u, 1.5) + 2;
+
+  const left = [], right = [];
+  for (let i = 0; i <= 80; i++) {
+    const u = i / 80;
+    left.push(`${f(x(u) - half(u))} ${f(y(u))}`);
+    right.unshift(`${f(x(u) + half(u))} ${f(y(u))}`);
+  }
+  const road = `M${left.join("L")}L${right.join("L")}Z`;
+
+  const branch = (x0, y0, angle, length, width, depth) => {
+    const bend = (rnd() - .5) * .9;
+    const mx = x0 + Math.cos(angle + bend) * length * .55, my = y0 + Math.sin(angle + bend) * length * .55;
+    const x1 = x0 + Math.cos(angle) * length, y1 = y0 + Math.sin(angle) * length;
+    let out = `<path d="M${f(x0)} ${f(y0)}Q${f(mx)} ${f(my)} ${f(x1)} ${f(y1)}" stroke-width="${f(width)}"/>`;
+    if (depth > 0) {
+      out += branch(x1, y1, angle - .35 - rnd() * .6, length * .72, width * .6, depth - 1);
+      out += branch(x1, y1, angle + .3 + rnd() * .6, length * .66, width * .55, depth - 1);
+      if (rnd() < .6) out += branch(mx, my, angle + (rnd() < .5 ? -1.2 : 1.2), length * .45, width * .35, depth - 1);
+    }
+    return out;
+  };
+  // [x, base y, trunk height, trunk width, colour, opacity], far trees first
+  const tree = ([tx, ty, h, w, color, o]) =>
+    `<g fill="none" stroke="${color}" stroke-linecap="round" opacity="${o}">${branch(W * tx, H * ty, -Math.PI / 2 + (tx < .5 ? .1 : -.1), H * h, w, 5)}</g>`;
+  const trees = [
+    [.24, .55, .07, 6, "#143427", .8], [.76, .56, .08, 6, "#143427", .8],
+    [.12, .66, .13, 12, "#0a1f16", .95], [.9, .64, .12, 11, "#0a1f16", .95],
+    [-.01, .98, .27, 34, "#010302", 1], [1.02, .93, .25, 30, "#010302", 1],
+  ].map(tree).join("");
+
+  let candles = "";
+  for (let i = 9; i >= 0; i--) {
+    const u = .05 + i * .075 + i * i * .0015;
+    const k = Math.pow(1 - u, 1.25);
+    [-1, 1].forEach(side => {
+      const cx = x(u) + side * (half(u) + 9 * k), base = y(u);
+      const w = 13 * k + 1.5, h = (side < 0 ? 46 : 38) * k + 3;
+      const delay = -(i * .31 + (side > 0 ? .5 : 0));
+      candles += `<g opacity="${f(Math.max(.14, 1 - u * 1.05))}">
+        <circle class="glow" cx="${f(cx)}" cy="${f(base - h - w)}" r="${f(w * 2.6)}" fill="url(#warm)" style="animation-delay:${delay}s"/>
+        <rect x="${f(cx - w / 2)}" y="${f(base - h)}" width="${f(w)}" height="${f(h)}" rx="${f(w * .25)}" fill="url(#wax)"/>
+        <path class="flame" style="animation-delay:${delay}s" d="M${f(cx)} ${f(base - h - w * 2)}C${f(cx + w * .6)} ${f(base - h - w * .9)} ${f(cx + w * .45)} ${f(base - h - 1)} ${f(cx)} ${f(base - h - 1)}S${f(cx - w * .6)} ${f(base - h - w * .9)} ${f(cx)} ${f(base - h - w * 2)}Z" fill="#ffb13d"/>
+      </g>`;
+    });
+  }
+
+  return `<svg class="road" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="path" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="0" y2="${horizon}">
+        <stop offset="0" stop-color="#4a1d78"/><stop offset=".6" stop-color="#3a1561"/><stop offset=".88" stop-color="#2a0d49" stop-opacity=".85"/><stop offset="1" stop-color="#12041f" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="warm"><stop offset="0" stop-color="#ffb35a" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wax"><stop offset="0" stop-color="#8d7c63"/><stop offset=".45" stop-color="#e8dcc2"/><stop offset="1" stop-color="#6f604c"/></linearGradient>
+      <radialGradient id="void"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    ${trees}
+    <path d="${road}" fill="url(#path)"/>
+    <ellipse cx="${f(x(1))}" cy="${f(horizon + 6)}" rx="${f(W * .17)}" ry="${f(H * .05)}" fill="url(#void)"/>
+    ${candles}
+  </svg>`;
+}
+
 // background "paper" for the themes that need more than CSS gradients
 function paint(name) {
   const r = (a, b) => a + Math.random() * (b - a);
@@ -401,48 +499,12 @@ function paint(name) {
     });
   }
   if (name === "coven") {
-    html = `<svg class="trees" viewBox="0 0 400 800" preserveAspectRatio="none"><path fill="#07020d" opacity=".92" d="M0 800V0H14Q20 260 12 420L44 360L18 470Q22 640 40 800ZM44 800Q56 620 50 480L32 430L53 452Q58 340 52 250L62 250Q66 480 74 800ZM400 800V0H384Q378 220 390 380L352 300L384 430Q380 640 358 800ZM356 800Q342 640 348 540L370 480L346 510Q340 420 346 340L336 340Q330 560 324 800Z"/></svg>`;
-    [52, 70, 84].forEach((y, i) => { html += `<i class="fog" style="top:${y}%;animation-delay:-${i * 4}s"></i>`; });
-    [[3, 72], [9, 46], [15, 58], [80, 52], [86, 80], [92, 42]].forEach(([x, h], i) => {
-      html += `<i class="candle" style="left:${x}%;height:${h}px;--d:-${i * 0.23}s"></i>`;
-    });
-    for (let i = 0; i < 30; i++) {
-      const c = i % 2 ? "#35e88a" : "#a855ff";
-      html += `<i class="mote" style="left:${r(5, 95)}%;top:${r(45, 102)}%;box-shadow:0 0 10px 3px ${c};animation-duration:${r(4, 10)}s;animation-delay:-${r(0, 10)}s"></i>`;
-    }
+    html = witchRoad();
+    [50, 66].forEach((y, i) => { html += `<i class="fog" style="top:${y}%;animation-delay:-${i * 4}s"></i>`; });
+    for (let i = 0; i < 24; i++) html += `<i class="mote" style="left:${r(5, 95)}%;top:${r(45, 102)}%;animation-duration:${r(4, 10)}s;animation-delay:-${r(0, 10)}s"></i>`;
   }
   if (name === "neon") html = `<div class="floor"></div><div class="scan"></div>`;
   $("paper").innerHTML = html;
-}
-
-// coven: wavy lines of fire that sway around the heart
-const FLAME_LINES = [["#6dffac", 1.6, 5, .95], ["#b56bff", 1.4, 10, .85], ["#35e88a", 1, 15, .55], ["#8b3dff", .8, 20, .4]];
-let outlinePoints;
-function flames(time) {
-  requestAnimationFrame(flames);
-  if (document.documentElement.dataset.theme !== "coven") return;
-  const box = $("flames");
-  if (!outlinePoints) {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", HEART);
-    const total = path.getTotalLength();
-    outlinePoints = Array.from({ length: 110 }, (_, i) => path.getPointAtLength(total * i / 110));
-    box.innerHTML = FLAME_LINES.map(([c, w, , o]) => `<path stroke="${c}" stroke-width="${w}" opacity="${o}" style="filter:drop-shadow(0 0 3px ${c})"/>`).join("");
-  }
-  const t = time / 1000;
-  FLAME_LINES.forEach(([, , reach], k) => {
-    const d = outlinePoints.map((p, i) => {
-      const dx = p.x - 50, dy = p.y - 42, len = Math.hypot(dx, dy) || 1;
-      const a = (i / outlinePoints.length) * Math.PI * 2;
-      const wave = Math.sin(a * 11 + t * 5 + k * 2) * .5 + Math.sin(a * 17 - t * 7 + k) * .3 + Math.sin(a * 5 + t * 3) * .2;
-      const push = reach * (.55 + .65 * wave);
-      const top = Math.max(0, -dy / len); // taller tongues on top, like fire
-      const x = p.x + (dx / len) * push + Math.sin(t * 4 + i * .35 + k) * top * 3;
-      const y = p.y + (dy / len) * push - top * Math.max(0, wave) * reach * 1.1;
-      return `${x.toFixed(1)} ${y.toFixed(1)}`;
-    });
-    box.children[k].setAttribute("d", "M" + d.join("L") + "Z");
-  });
 }
 
 // the themes; their daily order is shuffled by shuffled() below
@@ -453,7 +515,7 @@ const THEMES = {
   cosmos:   { kicker: "written by the stars", title: "two souls, one orbit", colors: ["#c9b2ff", "#a57cf0", "#8fabf5", "#f2c4ee", "#ffffff"] },
   neon:     { kicker: "after dark", title: "you x me", colors: ["#ff4fd8", "#b04bff", "#7b3bff", "#ff9ae8"] },
   capybara: { kicker: "no rush, just us", title: "my favorite calm", colors: ["#c08a57", "#9a6232", "#f5b53f", "#e8846b", "#8fbf9f"] },
-  coven:    { kicker: "follow the green light", title: "wander with me", colors: ["#a855ff", "#7b2fd4", "#c99bff", "#35e88a", "#6dffac"] },
+  coven:    { kicker: "follow the green light", title: "wander with me", colors: ["#2fd47f", "#12804d", "#0b5234", "#5b2590", "#3b1263"] },
 };
 const NAMES = Object.keys(THEMES);
 let theme = "rose";
@@ -519,10 +581,7 @@ function makeHeart(size, x, y) {
     else if (pick < 0.4) shape = `<circle cx="50" cy="45" r="38" fill="#f5b53f"/><path d="M50 8q20-16 28 0q-14 12-28 0z" fill="#5f8f45"/>`;
   }
   if (theme === "coven") {
-    const pick = Math.random();
-    if (pick < 0.45) shape = `<path d="M52 0C50 22 82 32 80 60C79 79 66 90 50 90S20 79 20 61C20 46 32 40 34 26C44 34 42 44 46 48C58 36 44 20 52 0Z" fill="${color}" fill-opacity=".75"/><path d="M50 46C52 58 64 62 63 73C62 82 57 86 50 86S37 82 37 73C37 64 48 60 50 46Z" fill="#f1e6ff" fill-opacity=".7"/>`;
-    else if (pick < 0.8) shape = `<path d="M8 78C30 92 78 82 82 50C85 24 58 10 40 22C24 34 30 60 50 60C64 60 70 46 60 40" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" opacity=".85"/>`;
-    else shape = `<circle cx="50" cy="45" r="34" fill="${color}" opacity=".28"/><path d="${STAR}" fill="#f1e6ff" transform="translate(22 20) scale(.56)"/>`;
+    shape = `<path d="${HEART}" fill="${color}" fill-opacity=".82" stroke="#b8ffd6" stroke-opacity=".45" stroke-width="2"/><path d="M18 40Q50 10 82 40Q50 70 18 40Z" fill="#e4fff0"/><circle cx="50" cy="40" r="14" fill="#6b21a8"/><ellipse cx="50" cy="40" rx="3.8" ry="12" fill="#020504"/><circle cx="45" cy="34" r="3" fill="#fff"/>`;
   }
   s.innerHTML = shape;
   s.style.overflow = "visible";
@@ -606,7 +665,6 @@ $("back").addEventListener("click", reset);
 
 reset();
 update();
-requestAnimationFrame(flames);
 later(() => $("app").classList.add("ready"), 2900);
 setTimeout(() => { live = true; update(); setInterval(update, 250); }, 3000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
