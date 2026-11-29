@@ -204,8 +204,6 @@
   [data-theme="coven"] .show .card { transform: rotate(-1deg); }
 
   /* the forest road */
-  [data-theme="coven"] .heart-zone { justify-content: flex-end; padding-bottom: 2vh; }
-  [data-theme="coven"] #heart { width: min(32vw, 132px, 17vh); }
   .road { position: absolute; inset: 0; width: 100%; height: 100%; }
   .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flicker 1.3s ease-in-out infinite; }
   @keyframes flicker {
@@ -418,8 +416,9 @@ function witchRoad() {
   const left = [], right = [];
   for (let i = 0; i <= 80; i++) {
     const u = i / 80;
-    left.push(`${f(x(u) - half(u))} ${f(y(u))}`);
-    right.unshift(`${f(x(u) + half(u))} ${f(y(u))}`);
+    const rough = () => (rnd() - .5) * half(u) * .13;
+    left.push(`${f(x(u) - half(u) + rough())} ${f(y(u))}`);
+    right.unshift(`${f(x(u) + half(u) + rough())} ${f(y(u))}`);
   }
   const road = `M${left.join("L")}L${right.join("L")}Z`;
 
@@ -438,41 +437,68 @@ function witchRoad() {
   // [x, base y, trunk height, trunk width, colour, opacity], far trees first
   const tree = ([tx, ty, h, w, color, o]) =>
     `<g fill="none" stroke="${color}" stroke-linecap="round" opacity="${o}">${branch(W * tx, H * ty, -Math.PI / 2 + (tx < .5 ? .1 : -.1), H * h, w, 5)}</g>`;
-  const trees = [
-    [.24, .55, .07, 6, "#143427", .8], [.76, .56, .08, 6, "#143427", .8],
-    [.12, .66, .13, 12, "#0a1f16", .95], [.9, .64, .12, 11, "#0a1f16", .95],
-    [-.01, .98, .27, 34, "#010302", 1], [1.02, .93, .25, 30, "#010302", 1],
-  ].map(tree).join("");
+  // everything standing on the ground is collected with its depth, then drawn far to near
+  const things = [];
+  [
+    [.27, .545, .07, 7, "#12301f", .95], [.74, .56, .085, 8, "#12301f", .95],
+    [.08, .645, .11, 14, "#07160e", 1], [.93, .655, .105, 13, "#07160e", 1],
+    [-.01, .80, .15, 23, "#030a06", 1], [1.02, .765, .14, 20, "#030a06", 1],
+    [-.08, 1.0, .21, 40, "#010201", 1], [1.09, .95, .2, 35, "#010201", 1],
+  ].forEach(t => {
+    const [tx, ty, , w, color, o] = t;
+    const bx = W * tx, by = H * ty;
+    const roots = `<path fill="${color}" d="M${f(bx - w * 1.5)} ${f(by + w * .25)}Q${f(bx - w * .4)} ${f(by - w * .2)} ${f(bx - w * .4)} ${f(by - w * 1.4)}L${f(bx + w * .4)} ${f(by - w * 1.4)}Q${f(bx + w * .4)} ${f(by - w * .2)} ${f(bx + w * 1.5)} ${f(by + w * .25)}Q${f(bx)} ${f(by - w * .25)} ${f(bx - w * 1.5)} ${f(by + w * .25)}Z" opacity="${o}"/>`;
+    things.push([by, roots + tree(t)]);
+  });
 
-  let candles = "";
-  for (let i = 9; i >= 0; i--) {
-    const u = .05 + i * .075 + i * i * .0015;
-    const k = Math.pow(1 - u, 1.25);
-    [-1, 1].forEach(side => {
-      const cx = x(u) + side * (half(u) + 9 * k), base = y(u);
-      const w = 13 * k + 1.5, h = (side < 0 ? 46 : 38) * k + 3;
-      const delay = -(i * .31 + (side > 0 ? .5 : 0));
-      candles += `<g opacity="${f(Math.max(.14, 1 - u * 1.05))}">
-        <circle class="glow" cx="${f(cx)}" cy="${f(base - h - w)}" r="${f(w * 2.6)}" fill="url(#warm)" style="animation-delay:${delay}s"/>
-        <rect x="${f(cx - w / 2)}" y="${f(base - h)}" width="${f(w)}" height="${f(h)}" rx="${f(w * .25)}" fill="url(#wax)"/>
-        <path class="flame" style="animation-delay:${delay}s" d="M${f(cx)} ${f(base - h - w * 2)}C${f(cx + w * .6)} ${f(base - h - w * .9)} ${f(cx + w * .45)} ${f(base - h - 1)} ${f(cx)} ${f(base - h - 1)}S${f(cx - w * .6)} ${f(base - h - w * .9)} ${f(cx)} ${f(base - h - w * 2)}Z" fill="#ffb13d"/>
-      </g>`;
-    });
-  }
+  // a few old candles stuck in the earth: [how far, side, height, lean]
+  [
+    [.04, -1, 40, -5], [.11, 1, 27, 6], [.21, -1, 24, 4],
+    [.34, 1, 38, -3], [.47, -1, 36, -6], [.62, 1, 30, 4], [.76, -1, 34, 2],
+  ].forEach(([u, side, tall, lean], i) => {
+    const k = Math.pow(1 - u, 1.15);
+    const cx = x(u) + side * (half(u) + 11 * k + 2), base = y(u);
+    const w = 14 * k + 2, h = tall * k + 4, top = base - h, delay = -i * .43;
+    const L = cx - w / 2, R = cx + w / 2;
+    const wax = `M${f(L - w * .12)} ${f(base)}Q${f(L + w * .08)} ${f(base - h * .3)} ${f(L)} ${f(top + w * .15)}Q${f(L + w * .2)} ${f(top - w * .2)} ${f(L + w * .42)} ${f(top + w * .22)}Q${f(cx + w * .2)} ${f(top + w * .05)} ${f(R)} ${f(top - w * .1)}Q${f(R - w * .08)} ${f(base - h * .35)} ${f(R + w * .15)} ${f(base)}Z`;
+    const drip = (px, len) => `<path d="M${f(px)} ${f(top + w * .15)}v${f(len)}" stroke="#cdb98c" stroke-width="${f(w * .22)}" stroke-linecap="round" fill="none"/>`;
+    const grass = [-1.1, -.8, -.45, .35, .7, 1.05].map(g =>
+      `<path d="M${f(cx + g * w)} ${f(base + w * .22)}q${f(g * w * .1)} ${f(-w * .45)} ${f(g * w * .35)} ${f(-w * (.65 + rnd() * .4))}" stroke="#0d2416" stroke-width="${f(w * .11 + .4)}" stroke-linecap="round" fill="none"/>`).join("");
+    things.push([base, `<g opacity="${f(Math.max(.3, 1 - u * .85))}">
+      <ellipse cx="${f(cx)}" cy="${f(base)}" rx="${f(w * 2.4)}" ry="${f(w * .7)}" fill="url(#warm)"/>
+      <g transform="rotate(${lean} ${f(cx)} ${f(base)})">
+        <circle class="glow" cx="${f(cx)}" cy="${f(top - w)}" r="${f(w * 2.4)}" fill="url(#warm)" style="animation-delay:${delay}s"/>
+        <path d="${wax}" fill="url(#wax)"/>
+        ${drip(L + w * .22, h * .45)}${drip(R - w * .16, h * .25)}
+        <path d="M${f(L + w * .1)} ${f(base - h * .28)}h${f(w * .5)}M${f(cx)} ${f(base - h * .55)}l${f(w * .3)} ${f(w * .2)}" stroke="#4d3d24" stroke-width="${f(w * .06)}" opacity=".6" fill="none"/>
+        <path d="M${f(cx)} ${f(top + w * .15)}q${f(w * .12)} ${f(-w * .25)} ${f(0)} ${f(-w * .45)}" stroke="#1a0f08" stroke-width="${f(w * .1)}" fill="none"/>
+        <path class="flame" style="animation-delay:${delay}s" d="M${f(cx)} ${f(top - w * 1.9)}C${f(cx + w * .55)} ${f(top - w * .9)} ${f(cx + w * .42)} ${f(top - w * .15)} ${f(cx)} ${f(top - w * .15)}S${f(cx - w * .55)} ${f(top - w * .9)} ${f(cx)} ${f(top - w * 1.9)}Z" fill="#ffab3a"/>
+      </g>
+      <path d="M${f(cx - w * 1.5)} ${f(base + w * .3)}Q${f(cx - w * .7)} ${f(base - w * .35)} ${f(cx)} ${f(base - w * .12)}Q${f(cx + w * .8)} ${f(base - w * .4)} ${f(cx + w * 1.5)} ${f(base + w * .3)}Z" fill="#08130c"/>
+      ${grass}
+    </g>`]);
+  });
+  const standing = things.sort((a, b) => a[0] - b[0]).map(t => t[1]).join("");
+
+  // small stones on the road
+  const pebbles = Array.from({ length: 90 }, () => {
+    const u = rnd() * .8, size = (1 - u) * (1 + rnd() * 2.5);
+    return `<ellipse cx="${f(x(u) + (rnd() - .5) * half(u) * 1.7)}" cy="${f(y(u))}" rx="${f(size * 1.7)}" ry="${f(size * .8)}" fill="${rnd() < .6 ? "#050307" : "#4a3d50"}" opacity=".55"/>`;
+  }).join("");
 
   return `<svg class="road" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">
     <defs>
       <linearGradient id="path" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="0" y2="${horizon}">
-        <stop offset="0" stop-color="#4a1d78"/><stop offset=".6" stop-color="#3a1561"/><stop offset=".88" stop-color="#2a0d49" stop-opacity=".85"/><stop offset="1" stop-color="#12041f" stop-opacity="0"/>
+        <stop offset="0" stop-color="#241a29"/><stop offset=".6" stop-color="#1a1220"/><stop offset=".88" stop-color="#120b18" stop-opacity=".85"/><stop offset="1" stop-color="#08040c" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="warm"><stop offset="0" stop-color="#ffb35a" stop-opacity=".6"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="wax"><stop offset="0" stop-color="#8d7c63"/><stop offset=".45" stop-color="#e8dcc2"/><stop offset="1" stop-color="#6f604c"/></linearGradient>
+      <linearGradient id="wax"><stop offset="0" stop-color="#6e5a39"/><stop offset=".45" stop-color="#c9b385"/><stop offset="1" stop-color="#4a3b24"/></linearGradient>
       <radialGradient id="void"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     </defs>
-    ${trees}
     <path d="${road}" fill="url(#path)"/>
+    ${pebbles}
     <ellipse cx="${f(x(1))}" cy="${f(horizon + 6)}" rx="${f(W * .17)}" ry="${f(H * .05)}" fill="url(#void)"/>
-    ${candles}
+    ${standing}
   </svg>`;
 }
 
@@ -581,7 +607,8 @@ function makeHeart(size, x, y) {
     else if (pick < 0.4) shape = `<circle cx="50" cy="45" r="38" fill="#f5b53f"/><path d="M50 8q20-16 28 0q-14 12-28 0z" fill="#5f8f45"/>`;
   }
   if (theme === "coven") {
-    shape = `<path d="${HEART}" fill="${color}" fill-opacity=".82" stroke="#b8ffd6" stroke-opacity=".45" stroke-width="2"/><path d="M18 40Q50 10 82 40Q50 70 18 40Z" fill="#e4fff0"/><circle cx="50" cy="40" r="14" fill="#6b21a8"/><ellipse cx="50" cy="40" rx="3.8" ry="12" fill="#020504"/><circle cx="45" cy="34" r="3" fill="#fff"/>`;
+    const iris = Math.random() < 0.45 ? "#22c55e" : "#6b21a8";
+    shape = `<path d="${HEART}" fill="${color}" fill-opacity=".82" stroke="#b8ffd6" stroke-opacity=".45" stroke-width="2"/><path d="M18 40Q50 10 82 40Q50 70 18 40Z" fill="#e4fff0"/><circle cx="50" cy="40" r="14" fill="${iris}"/><ellipse cx="50" cy="40" rx="3.8" ry="12" fill="#020504"/><circle cx="45" cy="34" r="3" fill="#fff"/>`;
   }
   s.innerHTML = shape;
   s.style.overflow = "visible";
