@@ -439,16 +439,22 @@ function witchRoad() {
     `<g fill="none" stroke="${color}" stroke-linecap="round" opacity="${o}">${branch(W * tx, H * ty, -Math.PI / 2 + (tx < .5 ? .1 : -.1), H * h, w, 5)}</g>`;
   // everything standing on the ground is collected with its depth, then drawn far to near
   const things = [];
+  seed = 11; // gives these exact tree shapes
+  // [x, base y, trunk height, trunk width, colour, opacity]
   [
-    [.27, .545, .07, 7, "#12301f", .95], [.74, .56, .085, 8, "#12301f", .95],
-    [.08, .645, .11, 14, "#07160e", 1], [.93, .655, .105, 13, "#07160e", 1],
-    [-.01, .80, .15, 23, "#030a06", 1], [1.02, .765, .14, 20, "#030a06", 1],
-    [-.08, 1.0, .21, 40, "#010201", 1], [1.09, .95, .2, 35, "#010201", 1],
-  ].forEach(t => {
-    const [tx, ty, , w, color, o] = t;
+    [.24, .55, .07, 6, "#143427", .85], [.76, .56, .08, 6, "#143427", .85],
+    [.12, .66, .13, 12, "#0a1f16", 1], [.9, .64, .12, 11, "#0a1f16", 1],
+    [-.01, .98, .27, 34, "#010302", 1], [1.02, .93, .25, 30, "#010302", 1],
+  ].forEach(t => things.push([H * t[1], tree(t)]));
+
+  // two tall old trees at the entrance, leaning over the road: [side, base x, base y]
+  [[1, .02, 1.03], [-1, .99, 1.0]].forEach(([dir, tx, ty]) => {
     const bx = W * tx, by = H * ty;
-    const roots = `<path fill="${color}" d="M${f(bx - w * 1.5)} ${f(by + w * .25)}Q${f(bx - w * .4)} ${f(by - w * .2)} ${f(bx - w * .4)} ${f(by - w * 1.4)}L${f(bx + w * .4)} ${f(by - w * 1.4)}Q${f(bx + w * .4)} ${f(by - w * .2)} ${f(bx + w * 1.5)} ${f(by + w * .25)}Q${f(bx)} ${f(by - w * .25)} ${f(bx - w * 1.5)} ${f(by + w * .25)}Z" opacity="${o}"/>`;
-    things.push([by, roots + tree(t)]);
+    const topX = bx + dir * W * .05, topY = H * .43;
+    const trunk = `<path d="M${f(bx - 24)} ${f(by)}C${f(bx - 4)} ${f(by - H * .2)} ${f(bx - dir * 22)} ${f(H * .62)} ${f(topX - 9)} ${f(topY)}L${f(topX + 9)} ${f(topY)}C${f(bx + dir * 8)} ${f(H * .64)} ${f(bx + 16)} ${f(by - H * .18)} ${f(bx + 28)} ${f(by)}Z" fill="#010302"/>`;
+    const limbs = branch(topX, topY + 4, -Math.PI / 2 + dir * .42, H * .13, 15, 4)
+      + branch(bx - dir * 2, H * .62, -Math.PI / 2 + dir * 1.05, H * .085, 8, 3);
+    things.push([by, `${trunk}<g fill="none" stroke="#010302" stroke-linecap="round">${limbs}</g>`]);
   });
 
   // a few old candles stuck in the earth: [how far, side, height, lean]
