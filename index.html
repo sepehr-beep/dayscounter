@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#e9e4d6">
 <title>us, always</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&family=Fredoka:wght@400;500;600&family=Share+Tech+Mono&family=Cinzel:wght@400;500&family=Orbitron:wght@500;700&family=Rajdhani:wght@500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&family=Fredoka:wght@400;500;600&family=Share+Tech+Mono&family=Cinzel:wght@400;500&family=Orbitron:wght@500;700&family=Rajdhani:wght@500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root { --ink: #1f2d25; --bg: #e9e4d6; --accent: #2f4a3a; --soft: #6d7568; --card: #f6f2e8; --heart: #d4622f; --serif: "Instrument Serif", Georgia, serif; --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; }
@@ -175,6 +175,29 @@
   .yuzu { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe68a, #f2a93b); animation: bob 3s ease-in-out infinite alternate; }
   @keyframes bob { to { translate: 0 -9px; } }
   [data-theme="cosmos"] #kicker { letter-spacing: .18em; padding-left: .18em; font-size: .62rem; margin-top: 6px; }
+
+  /* ── coven: misty night forest, green spirit magic ── */
+  .h-coven { display: none; }
+  [data-theme="coven"] { --bg: #0e0518; --ink: #f1e6ff; --accent: #7dffb2; --soft: #b690e0; --card: #150824; --serif: "IM Fell English", Georgia, serif; --sans: "IM Fell English SC", "IM Fell English", Georgia, serif; }
+  [data-theme="coven"] body { background-image: radial-gradient(60% 30% at 50% 64%, #0f5a3a77, transparent 75%), radial-gradient(100% 60% at 50% 10%, #57208c, transparent 78%), linear-gradient(#10061c, #1d0a33); background-size: auto; }
+  [data-theme="coven"] body::after { mix-blend-mode: screen; opacity: .08; }
+  [data-theme="coven"] :is(.heart-main, .heart-shadow) { display: none; }
+  [data-theme="coven"] .h-coven { display: inline; }
+  [data-theme="coven"] .frame { border: 0; border-radius: 0; background: none; }
+  [data-theme="coven"] #kicker { letter-spacing: .12em; padding-left: .12em; font-size: .85rem; }
+  [data-theme="coven"] .number { font-family: var(--serif); font-weight: 400; letter-spacing: 0; filter: drop-shadow(0 0 8px #7dffb2) drop-shadow(0 0 26px #1fbf72); }
+  [data-theme="coven"] .clock .odo { font: 400 1.8rem/1 var(--serif); }
+  [data-theme="coven"] .card { border: 1px solid #c39bff77; border-radius: 28px; background: radial-gradient(circle at 50% 0%, #3d1766, #0f0519 72%); box-shadow: 0 0 40px 8px #9b4dff77, inset 0 0 30px #35e88a33; }
+  [data-theme="coven"] .show .card { transform: none; }
+  .candle { position: absolute; bottom: 0; width: 15px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #a996bd, #f1e8f7 45%, #8a769f); }
+  .candle::before { content: ""; position: absolute; left: 3px; bottom: calc(100% + 3px); width: 9px; height: 17px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: radial-gradient(circle at 50% 70%, #fff6c4, #ffb13d 60%, #e0561f); box-shadow: 0 0 22px 8px #ff9a3d55; animation: flicker .9s ease-in-out infinite alternate; animation-delay: var(--d); }
+  @keyframes flicker { to { transform: scale(.82, 1.12) rotate(3deg); opacity: .85; } }
+  .flames path { fill: none; stroke-linejoin: round; }
+  .trees { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .fog { position: absolute; width: 130%; height: 24%; left: -15%; border-radius: 50%; background: radial-gradient(closest-side, #b377ff33, transparent); animation: fog 11s ease-in-out infinite alternate; }
+  @keyframes fog { from { translate: -9% 0; } to { translate: 9% 0; } }
+  .mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #b8ffd6; box-shadow: 0 0 10px 3px #35e88a; animation: drift linear infinite; }
+  @keyframes drift { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: .9; } 50% { transform: translate(14px, -22vh); } to { transform: translate(-6px, -48vh); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -213,6 +236,11 @@
             <path stroke="#8f5bff" stroke-width="2" d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z" transform="translate(13 12) scale(.74)"/>
           </g>
           <g class="h-capy"><ellipse cx="17" cy="10" rx="8" ry="9" fill="#8a5a35"/><ellipse cx="83" cy="10" rx="8" ry="9" fill="#8a5a35"/><path d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z" fill="#c08a57" stroke="#5a3a22" stroke-width="2.5"/><path d="M24 35q6 5 12 0M64 35q6 5 12 0" fill="none" stroke="#3b2414" stroke-width="3" stroke-linecap="round"/><rect x="33" y="43" width="34" height="24" rx="12" fill="#8a5a35"/><ellipse cx="43" cy="50" rx="2.5" ry="3.5" fill="#3b2414"/><ellipse cx="57" cy="50" rx="2.5" ry="3.5" fill="#3b2414"/><path d="M50 55v4M44 60q6 4 12 0" fill="none" stroke="#3b2414" stroke-width="2" stroke-linecap="round"/><ellipse cx="23" cy="46" rx="6" ry="3.5" fill="#e8846b" opacity=".6"/><ellipse cx="77" cy="46" rx="6" ry="3.5" fill="#e8846b" opacity=".6"/><circle cx="50" cy="9" r="11" fill="#f5b53f"/><path d="M50 0q9-7 13 0q-7 5-13 0z" fill="#5f8f45"/></g>
+          <g class="h-coven">
+            <defs><radialGradient id="spirit" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#eafff3" stop-opacity=".92"/><stop offset=".45" stop-color="#6dffac" stop-opacity=".7"/><stop offset="1" stop-color="#0f9d5c" stop-opacity=".5"/></radialGradient></defs>
+            <g class="flames" id="flames"></g>
+            <path fill="url(#spirit)" d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z"/>
+          </g>
         </svg>
       </button>
       <p id="hint"></p>
@@ -231,35 +259,76 @@
   </section>
 
 <script>
-// ───────────── فقط این قسمت رو عوض کن ─────────────
 
-// روز و ساعت شروع رابطه (میلادی)
-const START_DATE = "2024-11-18";
+// ───────────────────────HERE─────────────────────────
+
+const START_DATE = "2024-12-05";
 const START_TIME = "00:00";
 
-// روزی که هدیه رو میدی: جمله‌ی اول از این روز نشون داده میشه
-const FIRST_MESSAGE_DATE = "2026-11-28";
+const FIRST_MESSAGE_DATE = "2026-12-05";
 
-// هر تم جمله‌های خودش رو داره. هر جمله داخل "..." و با ویرگول آخرش.
-// هر بار که نوبت اون تم می‌رسه، جمله‌ی بعدی همون تم میاد.
 const MESSAGES = {
   rose: [
-    "In every version of today, I would still choose you.",
+    "Did you know I gave you my whole heart?",
+    "You will FOREVER be my ALWAYS.",
+    "I will always choose you.",
+    "What a privilege it is to love you.",
+    "I have a garden in my heart, watered by you every morning.",
+    "Little me always dreamed of having someone like you.",
+    "I know what love is because of you.",
+    "With you, I am me.",
+    "Cupid will hit us again next time.",
   ],
   forest: [
+    "You are perfect just the way you are.",
+    "I'm with you through every up and down.",
+    "I will brighten up your days, just as you do mine.",
     "Home is wherever you are sitting next to me.",
+    "Promise I will be your lighthouse.",
+    "Wow! More sunsets to spend together.",
+    "We are the greatest! I mean it.",
+    "Love yourself the way Loki loved Sylvie.",
+    "Get warm by the way we bring light into our life.",    
   ],
   cyber: [
     "My system runs better with you in it.",
+    "Things can get ugly, but we're still a team.",
+    "I will love you till pi ends.",
+    "I don't care how complicated this gets, I still want you.",
+    "Thanks for checking. It is still you.",
+    "You are the Wanda to my Vision.",
+    "Real love isn't easy, and easy love isn't real.",
+    "I love you with my soul, in case my mind forgets and my heart stops.",
   ],
   cosmos: [
+    "I will always believe in you.",
+    "Oh, the stars envy the way I look into your eyes.",
+    "I love you in every universe.",
+    "Please know love is our soul purpose.",
+    "I love your soul protecting that little heart of yours.",
     "Of all the stars, I found you.",
+    "Our hearts have become one, like a neutron star collision.",
   ],
   neon: [
     "You make my nights glow.",
+    "Can't wait to love you again tomorrow.",
+    "In every version of today, I would still choose you.",
+    "Our love will be forever.",
   ],
   capybara: [
     "You are my favorite little calm.",
+    "I'd like to laugh with you.",
+    "Mwah mwah mwah!",
+    "I want to kiss you a lot.",
+    "A river of kisses around your pretty face.",
+    "I love seeing you happy. Please smile.",
+    "Thanks for being a rainbow in my life.",
+    "Our children will adore you.",
+    "I love doing anything with you.",
+  ],
+  coven: [
+    "You put a spell on me, and I never want it broken.",
+    "Whatever magic this is, I choose it with you.",
   ],
 };
 
@@ -331,8 +400,49 @@ function paint(name) {
       html += `<i class="yuzu" style="left:${x}%;top:${y}%;animation-delay:-${i * 0.7}s"></i>`;
     });
   }
+  if (name === "coven") {
+    html = `<svg class="trees" viewBox="0 0 400 800" preserveAspectRatio="none"><path fill="#07020d" opacity=".92" d="M0 800V0H14Q20 260 12 420L44 360L18 470Q22 640 40 800ZM44 800Q56 620 50 480L32 430L53 452Q58 340 52 250L62 250Q66 480 74 800ZM400 800V0H384Q378 220 390 380L352 300L384 430Q380 640 358 800ZM356 800Q342 640 348 540L370 480L346 510Q340 420 346 340L336 340Q330 560 324 800Z"/></svg>`;
+    [52, 70, 84].forEach((y, i) => { html += `<i class="fog" style="top:${y}%;animation-delay:-${i * 4}s"></i>`; });
+    [[3, 72], [9, 46], [15, 58], [80, 52], [86, 80], [92, 42]].forEach(([x, h], i) => {
+      html += `<i class="candle" style="left:${x}%;height:${h}px;--d:-${i * 0.23}s"></i>`;
+    });
+    for (let i = 0; i < 30; i++) {
+      const c = i % 2 ? "#35e88a" : "#a855ff";
+      html += `<i class="mote" style="left:${r(5, 95)}%;top:${r(45, 102)}%;box-shadow:0 0 10px 3px ${c};animation-duration:${r(4, 10)}s;animation-delay:-${r(0, 10)}s"></i>`;
+    }
+  }
   if (name === "neon") html = `<div class="floor"></div><div class="scan"></div>`;
   $("paper").innerHTML = html;
+}
+
+// coven: wavy lines of fire that sway around the heart
+const FLAME_LINES = [["#6dffac", 1.6, 5, .95], ["#b56bff", 1.4, 10, .85], ["#35e88a", 1, 15, .55], ["#8b3dff", .8, 20, .4]];
+let outlinePoints;
+function flames(time) {
+  requestAnimationFrame(flames);
+  if (document.documentElement.dataset.theme !== "coven") return;
+  const box = $("flames");
+  if (!outlinePoints) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", HEART);
+    const total = path.getTotalLength();
+    outlinePoints = Array.from({ length: 110 }, (_, i) => path.getPointAtLength(total * i / 110));
+    box.innerHTML = FLAME_LINES.map(([c, w, , o]) => `<path stroke="${c}" stroke-width="${w}" opacity="${o}" style="filter:drop-shadow(0 0 3px ${c})"/>`).join("");
+  }
+  const t = time / 1000;
+  FLAME_LINES.forEach(([, , reach], k) => {
+    const d = outlinePoints.map((p, i) => {
+      const dx = p.x - 50, dy = p.y - 42, len = Math.hypot(dx, dy) || 1;
+      const a = (i / outlinePoints.length) * Math.PI * 2;
+      const wave = Math.sin(a * 11 + t * 5 + k * 2) * .5 + Math.sin(a * 17 - t * 7 + k) * .3 + Math.sin(a * 5 + t * 3) * .2;
+      const push = reach * (.55 + .65 * wave);
+      const top = Math.max(0, -dy / len); // taller tongues on top, like fire
+      const x = p.x + (dx / len) * push + Math.sin(t * 4 + i * .35 + k) * top * 3;
+      const y = p.y + (dy / len) * push - top * Math.max(0, wave) * reach * 1.1;
+      return `${x.toFixed(1)} ${y.toFixed(1)}`;
+    });
+    box.children[k].setAttribute("d", "M" + d.join("L") + "Z");
+  });
 }
 
 // the themes; their daily order is shuffled by shuffled() below
@@ -340,14 +450,15 @@ const THEMES = {
   rose:     { kicker: "our little forever", title: "you & me", colors: ["#8f2339", "#b8495a", "#d9707f", "#eba3a9", "#f5c9c6"] },
   forest:   { kicker: "est. together", title: "us, so far", colors: ["#d4622f", "#2f4a3a", "#8a9a6b", "#d9a441", "#35516b"] },
   cyber:    { kicker: "connection: stable", title: "us.exe", colors: ["#2cf5b0", "#25b8e0", "#128a74", "#8affe0"] },
-  cosmos:   { kicker: "written in the stars", title: "two souls, one orbit", colors: ["#c9b2ff", "#a57cf0", "#8fabf5", "#f2c4ee", "#ffffff"] },
+  cosmos:   { kicker: "written by the stars", title: "two souls, one orbit", colors: ["#c9b2ff", "#a57cf0", "#8fabf5", "#f2c4ee", "#ffffff"] },
   neon:     { kicker: "after dark", title: "you x me", colors: ["#ff4fd8", "#b04bff", "#7b3bff", "#ff9ae8"] },
   capybara: { kicker: "no rush, just us", title: "my favorite calm", colors: ["#c08a57", "#9a6232", "#f5b53f", "#e8846b", "#8fbf9f"] },
+  coven:    { kicker: "follow the green light", title: "wander with me", colors: ["#a855ff", "#7b2fd4", "#c99bff", "#35e88a", "#6dffac"] },
 };
 const NAMES = Object.keys(THEMES);
 let theme = "rose";
 
-// Surprise order: every 6 days all themes appear once, shuffled differently each time.
+// Surprise order: in every round all themes appear once, shuffled differently each time.
 // The shuffle is seeded by the block number, so reloading never changes today's theme.
 function shuffled(block) {
   let seed = (block * 2654435761 + 12345) >>> 0;
@@ -362,6 +473,10 @@ function shuffled(block) {
     const j = Math.floor(random() * (i + 1));
     [list[i], list[j]] = [list[j], list[i]];
   }
+  if (block === 0) { // the gift day itself always opens with rose
+    const k = list.indexOf("rose");
+    [list[0], list[k]] = [list[k], list[0]];
+  }
   return list;
 }
 
@@ -369,13 +484,13 @@ function themeFor(days) {
   const n = NAMES.length, block = Math.floor(days / n);
   const list = shuffled(block);
   // never the same theme two days in a row
-  if (list[0] === shuffled(block - 1)[n - 1]) [list[0], list[1]] = [list[1], list[0]];
+  if (block !== 0 && list[0] === shuffled(block - 1)[n - 1]) [list[0], list[1]] = [list[1], list[0]];
   return list[days - block * n];
 }
 
 function applyTheme() {
   const days = todayNumber() - dayNumberOf(FIRST_MESSAGE_DATE);
-  const preview = new URLSearchParams(location.search).get("theme"); // ?theme=forest
+  const preview = new URLSearchParams(location.search).get("theme");
   theme = THEMES[preview] ? preview : themeFor(days);
   if (document.documentElement.dataset.theme !== theme) paint(theme);
   document.documentElement.dataset.theme = theme;
@@ -402,6 +517,12 @@ function makeHeart(size, x, y) {
     const pick = Math.random();
     if (pick < 0.25) shape = `<ellipse cx="17" cy="10" rx="8" ry="9" fill="#8a5a35"/><ellipse cx="83" cy="10" rx="8" ry="9" fill="#8a5a35"/><path d="M50 88C20 66 3 48 3 28C3 13 14 3 28 3C38 3 46 9 50 17C54 9 62 3 72 3C86 3 97 13 97 28C97 48 80 66 50 88Z" fill="#c08a57" stroke="#5a3a22" stroke-width="2.5"/><path d="M24 35q6 5 12 0M64 35q6 5 12 0" fill="none" stroke="#3b2414" stroke-width="3" stroke-linecap="round"/><rect x="33" y="43" width="34" height="24" rx="12" fill="#8a5a35"/><ellipse cx="43" cy="50" rx="2.5" ry="3.5" fill="#3b2414"/><ellipse cx="57" cy="50" rx="2.5" ry="3.5" fill="#3b2414"/><path d="M50 55v4M44 60q6 4 12 0" fill="none" stroke="#3b2414" stroke-width="2" stroke-linecap="round"/><ellipse cx="23" cy="46" rx="6" ry="3.5" fill="#e8846b" opacity=".6"/><ellipse cx="77" cy="46" rx="6" ry="3.5" fill="#e8846b" opacity=".6"/><circle cx="50" cy="9" r="11" fill="#f5b53f"/><path d="M50 0q9-7 13 0q-7 5-13 0z" fill="#5f8f45"/>`;
     else if (pick < 0.4) shape = `<circle cx="50" cy="45" r="38" fill="#f5b53f"/><path d="M50 8q20-16 28 0q-14 12-28 0z" fill="#5f8f45"/>`;
+  }
+  if (theme === "coven") {
+    const pick = Math.random();
+    if (pick < 0.45) shape = `<path d="M52 0C50 22 82 32 80 60C79 79 66 90 50 90S20 79 20 61C20 46 32 40 34 26C44 34 42 44 46 48C58 36 44 20 52 0Z" fill="${color}" fill-opacity=".75"/><path d="M50 46C52 58 64 62 63 73C62 82 57 86 50 86S37 82 37 73C37 64 48 60 50 46Z" fill="#f1e6ff" fill-opacity=".7"/>`;
+    else if (pick < 0.8) shape = `<path d="M8 78C30 92 78 82 82 50C85 24 58 10 40 22C24 34 30 60 50 60C64 60 70 46 60 40" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" opacity=".85"/>`;
+    else shape = `<circle cx="50" cy="45" r="34" fill="${color}" opacity=".28"/><path d="${STAR}" fill="#f1e6ff" transform="translate(22 20) scale(.56)"/>`;
   }
   s.innerHTML = shape;
   s.style.overflow = "visible";
@@ -464,10 +585,20 @@ $("heart").addEventListener("click", () => {
   burst();
   $("heart").style.opacity = 0;
   $("hint").textContent = "";
-  // the note depends only on the date and theme, so reloading never changes it
+  // a new note only on days it is actually opened
   const list = MESSAGES[theme];
-  const round = Math.floor(Math.max(0, todayNumber() - dayNumberOf(FIRST_MESSAGE_DATE)) / NAMES.length);
-  $("message").textContent = list[round % list.length];
+  const today = todayNumber();
+  let seen = {};
+  try { seen = JSON.parse(localStorage.getItem("seenNotes")) || {}; } catch {}
+  const note = seen[theme] || { count: 0, day: null };
+  if (note.day !== today) {
+    note.count++;
+    note.day = today;
+    seen[theme] = note;
+    const preview = new URLSearchParams(location.search).has("theme");
+    try { if (!preview) localStorage.setItem("seenNotes", JSON.stringify(seen)); } catch {}
+  }
+  $("message").textContent = list[(note.count - 1) % list.length];
   later(() => $("reveal").classList.add("show"), 1300);
 });
 
@@ -475,6 +606,7 @@ $("back").addEventListener("click", reset);
 
 reset();
 update();
+requestAnimationFrame(flames);
 later(() => $("app").classList.add("ready"), 2900);
 setTimeout(() => { live = true; update(); setInterval(update, 250); }, 3000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
