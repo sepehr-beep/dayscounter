@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#e9e4d6">
 <title>us, always</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400&family=Fredoka:wght@400;500;600&family=Share+Tech+Mono&family=Cinzel:wght@400;500&family=Orbitron:wght@500;700&family=Rajdhani:wght@500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gulzar&family=Markazi+Text&family=Noto+Kufi+Arabic&family=Mirza&family=Lalezar&family=Baloo+Bhaijaan+2&family=Amiri&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   :root { --ink: #1f2d25; --bg: #e9e4d6; --accent: #2f4a3a; --soft: #6d7568; --card: #f6f2e8; --heart: #d4622f; --serif: "Instrument Serif", Georgia, serif; --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; }
@@ -183,7 +184,7 @@
   [data-theme="coven"] body::after { mix-blend-mode: screen; opacity: .08; }
   [data-theme="coven"] :is(.heart-main, .heart-shadow) { display: none; }
   [data-theme="coven"] .h-coven { display: inline; }
-  [data-theme="coven"] .frame { border: 0; border-radius: 0; background: none; }
+  [data-theme="coven"] .frame { border: 0; border-radius: 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%239d4edd%27%20vector-effect%3D%27non-scaling-stroke%27%3E%3Cpath%20d%3D%27M8%20.5C22%202%2036%200%2050%201.5S78%200%2092%20.5Q93%206%2099.5%207C98%2024%20100%2040%2099%2054S100%2078%2099.5%2093Q93%2094%2092%2099.5C76%2098%2062%20100%2050%2099S22%20100%208%2099.5Q7%2094%20.5%2093C2%2076%200%2062%201%2048S0%2022%20.5%207Q7%206%208%20.5Z%27%20stroke-width%3D%272%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Cpath%20d%3D%27M8%20.5C22%202%2036%200%2050%201.5S78%200%2092%20.5Q93%206%2099.5%207C98%2024%20100%2040%2099%2054S100%2078%2099.5%2093Q93%2094%2092%2099.5C76%2098%2062%20100%2050%2099S22%20100%208%2099.5Q7%2094%20.5%2093C2%2076%200%2062%201%2048S0%2022%20.5%207Q7%206%208%20.5Z%27%20stroke-width%3D%271%27%20opacity%3D%27.55%27%20transform%3D%27translate%282.5%201.5%29%20scale%28.95%20.97%29%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
   [data-theme="coven"] #kicker { letter-spacing: .12em; padding-left: .12em; font-size: .85rem; }
   [data-theme="coven"] .number { font-family: var(--serif); font-weight: 400; letter-spacing: 0; filter: drop-shadow(0 0 8px #7dffb2) drop-shadow(0 0 26px #1fbf72); }
   [data-theme="coven"] .clock .odo { font: 400 1.8rem/1 var(--serif); }
@@ -219,7 +220,26 @@
   @keyframes fog { from { translate: -9% 0; } to { translate: 9% 0; } }
   .mote { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #b8ffd6; box-shadow: 0 0 10px 3px #35e88a; animation: drift linear infinite; }
   @keyframes drift { from { transform: translate(0, 0); opacity: 0; } 20% { opacity: .9; } 50% { transform: translate(14px, -22vh); } to { transform: translate(-6px, -48vh); opacity: 0; } }
+
+  /* ──Farsi fonts── */
+  #message.fa { font-style: normal !important; line-height: 1.9; }
+  [data-theme="rose"] #message.fa     { font-family: "Gulzar", serif; line-height: 2.4; }
+  [data-theme="forest"] #message.fa   { font-family: "Markazi Text", serif; font-size: 2.1rem; line-height: 1.5; }
+  [data-theme="cyber"] #message.fa    { font-family: "Noto Kufi Arabic", sans-serif; font-size: 1.25rem; }
+  [data-theme="cosmos"] #message.fa   { font-family: "Mirza", serif; font-size: 2rem; }
+  [data-theme="neon"] #message.fa     { font-family: "Lalezar", sans-serif; }
+  [data-theme="capybara"] #message.fa { font-family: "Baloo Bhaijaan 2", sans-serif; font-size: 1.6rem; }
+  [data-theme="coven"] #message.fa    { font-family: "Amiri", serif; }
+
+  #message.long { font-size: 1.4rem !important; margin: 14px 0 !important; }
+
+    /* ── coven: fonts── */
+  [data-theme="coven"] .number,
+  [data-theme="coven"] .clock .odo { font-family: "Almendra", Cinzel, serif !important; }
+  [data-theme="coven"] .number { font-size: clamp(4.2rem, 23vw, min(6.5rem, 15vh)); }
+  [data-theme="coven"] .clock .odo { font-size: 1.45rem; }
 </style>
+
 </head>
 <body>
   <div id="paper" aria-hidden="true"></div>
@@ -287,10 +307,12 @@
 const START_DATE = "2024-12-05";
 const START_TIME = "00:00";
 
-const FIRST_MESSAGE_DATE = "2026-12-05";
+const FIRST_MESSAGE_DATE = "2026-12-06";
 
 const MESSAGES = {
   rose: [
+
+    "روزی این دنیا هم تموم میشه ولی عشق من برای تو هرگز",
     "Did you know I gave you my whole heart?",
     "You will FOREVER be my ALWAYS.",
     "I will always choose you.",
@@ -302,17 +324,18 @@ const MESSAGES = {
     "Cupid will hit us again next time.",
   ],
   forest: [
+
     "You are perfect just the way you are.",
     "I'm with you through every up and down.",
     "I will brighten up your days, just as you do mine.",
     "Home is wherever you are sitting next to me.",
     "Promise I will be your lighthouse.",
     "Wow! More sunsets to spend together.",
-    "We are the greatest! I mean it.",
     "Love yourself the way Loki loved Sylvie.",
-    "Get warm by the way we bring light into our life.",    
+    "Warm yourself by the light we bring into our lives.",    
   ],
   cyber: [
+
     "My system runs better with you in it.",
     "Things can get ugly, but we're still a team.",
     "I will love you till pi ends.",
@@ -323,12 +346,14 @@ const MESSAGES = {
     "I love you with my soul, in case my mind forgets and my heart stops.",
   ],
   cosmos: [
+
     "I will always believe in you.",
     "Oh, the stars envy the way I look into your eyes.",
     "I love you in every universe.",
     "Please know love is our soul purpose.",
     "I love your soul protecting that little heart of yours.",
     "Of all the stars, I found you.",
+    "هربار که ناامید میشی به این فکر کن من معتقدم تو همه‌ی جهان‌ها از تو فقط یکی هست.",
     "Our hearts have become one, like a neutron star collision.",
   ],
   neon: [
@@ -336,11 +361,14 @@ const MESSAGES = {
     "Can't wait to love you again tomorrow.",
     "In every version of today, I would still choose you.",
     "Our love will be forever.",
+    "نمیدونی چه قدر دلم میخواد 86400 ثانیه در روز بغلت کنم.",
+
   ],
   capybara: [
     "You are my favorite little calm.",
     "I'd like to laugh with you.",
     "Mwah mwah mwah!",
+    "من هربار میخوام شیمکتو پوف پوف کنم فقط به خاطر اینه که میخوام با پوف پوف کلی قلب خوشمزه بفرستم تو شیمکت. به خدا!",
     "I want to kiss you a lot.",
     "A river of kisses around your pretty face.",
     "I love seeing you happy. Please smile.",
@@ -349,8 +377,12 @@ const MESSAGES = {
     "I love doing anything with you.",
   ],
   coven: [
-    "You put a spell on me, and I never want it broken.",
-    "Whatever magic this is, I choose it with you.",
+    "Oh baby you sure you didn't cast any spell on me? Cuase a love this big is not ordinary.",
+    "حتا اگه حسش هم نکنی من هر ثانیه برای با تو بودن منیفست میکنم.",
+    "Whatever magic this is, I'm so happy with it.",
+    "This soul promises to never let your inner flame fade.",
+    "Spending days with you feels like a spell that hasn't gone wrong in ages.",
+    "May we find each other in the afterlife too.",
   ],
 };
 
@@ -547,7 +579,7 @@ const THEMES = {
   cosmos:   { kicker: "written by the stars", title: "two souls, one orbit", colors: ["#c9b2ff", "#a57cf0", "#8fabf5", "#f2c4ee", "#ffffff"] },
   neon:     { kicker: "after dark", title: "you x me", colors: ["#ff4fd8", "#b04bff", "#7b3bff", "#ff9ae8"] },
   capybara: { kicker: "no rush, just us", title: "my favorite calm", colors: ["#c08a57", "#9a6232", "#f5b53f", "#e8846b", "#8fbf9f"] },
-  coven:    { kicker: "follow the green light", title: "wander with me", colors: ["#2fd47f", "#12804d", "#0b5234", "#5b2590", "#3b1263"] },
+  coven:    { kicker: "down the witches' road", title: "wander with me", colors: ["#2fd47f", "#12804d", "#0b5234", "#5b2590", "#3b1263"] },
 };
 const NAMES = Object.keys(THEMES);
 let theme = "rose";
@@ -691,6 +723,11 @@ $("heart").addEventListener("click", () => {
     try { if (!preview) localStorage.setItem("seenNotes", JSON.stringify(seen)); } catch {}
   }
   $("message").textContent = list[(note.count - 1) % list.length];
+  $("message").classList.toggle("fa", /[\u0600-\u06FF]/.test($("message").textContent));
+  if ($("message").classList.contains("fa")) {
+    $("message").textContent = $("message").textContent.replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  }
+  $("message").classList.toggle("long", $("message").textContent.length > 70);
   later(() => $("reveal").classList.add("show"), 1300);
 });
 
